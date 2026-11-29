@@ -2,15 +2,349 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>우리 조 영화 아카이브</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인생 영화 & 드라마 아카이브 | OSS 10조</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background-color: #0f1115;
+            color: #e5e7eb;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+        }
+        /* 상단 고정 헤더 */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            background-color: rgba(15, 17, 21, 0.9);
+            border-bottom: 1px solid #232732;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #e5a93c;
+            text-decoration: none;
+        }
+        .team-badge {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        /* 풀스크린 이미지 슬라이드 배너 (총 20초 주기: 10초씩 교대) */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            min-height: 460px;
+            overflow: hidden;
+            border-bottom: 1px solid #232732;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 55px 6%;
+            opacity: 0;
+            pointer-events: none;
+            animation: slideFade 20s infinite;
+        }
+        .hero-slide:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .hero-slide:nth-child(2) {
+            animation-delay: 10s;
+        }
+
+        @keyframes slideFade {
+            0% {
+                opacity: 0;
+                pointer-events: none;
+            }
+            5% {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            45% {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            50% {
+                opacity: 0;
+                pointer-events: none;
+            }
+            100% {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        /* 배경 사진 및 은은한 확대(줌인) 효과 */
+        .hero-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: 1;
+            animation: slowZoom 20s infinite alternate ease-in-out;
+        }
+        @keyframes slowZoom {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #0f1115 10%, rgba(15, 17, 21, 0.35) 55%, rgba(15, 17, 21, 0.65) 100%);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 600px;
+            text-align: left;
+        }
+        .hero-tag {
+            display: inline-block;
+            background-color: rgba(229, 169, 60, 0.2);
+            color: #e5a93c;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .hero-content h1 {
+            font-size: 2.7rem;
+            color: #ffffff;
+            margin: 0 0 12px 0;
+        }
+        .hero-content p {
+            color: #d1d5db;
+            font-size: 1rem;
+            margin: 0 0 24px 0;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: #e5a93c;
+            color: #121212;
+            font-weight: bold;
+            padding: 12px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        /* 메인 아카이브 카드 영역 */
+        .archive-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 50px 6% 90px;
+            text-align: left;
+        }
+        .section-heading {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+        }
+        .section-sub {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            margin: 0 0 32px 0;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+        .work-card {
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .editor-chip {
+            display: inline-block;
+            font-size: 0.78rem;
+            color: #e5a93c;
+            background-color: rgba(229, 169, 60, 0.12);
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .work-card h3 {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin: 0 0 8px 0;
+        }
+        .work-meta {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            margin: 0 0 14px 0;
+        }
+        .work-desc {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            margin: 0 0 22px 0;
+        }
+        .card-link {
+            display: inline-block;
+            text-align: center;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background-color: #232834;
+            color: #e5a93c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid #323949;
+        }
+        .card-link.highlight {
+            background-color: #e5a93c;
+            color: #121212;
+            border-color: #e5a93c;
+        }
+
+        /* 하단 푸터 */
+        .site-footer {
+            border-top: 1px solid #232732;
+            padding: 28px 6%;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 <body>
-    <h1>인생 영화 & 드라마 아카이브</h1>
-    <p>여기는 우리 조의 메인 홈페이지입니다.</p>
-    <a href="pages/sinhaeil5/Sun-overview.html" style="color: #e5a93c;"> 태양의 후예 보러가기</a>
-    <a href="pages/sinhaeil/Hospital-overview.html" style="color: #e5a93c;"> 슬기로운 의사생활 보러가기</a>
-    
-    <a href="pages/reply-1988.html" style="color: #e5a93c;">응답하라 1988 보러가기</a>                                                             
+    <!-- 상단 내비게이션 -->
+    <header class="site-header">
+        <a href="index.html" class="logo">ARCHIVE 6 · 인생작 매거진</a>
+        <span class="team-badge">김수예 · 박혜빈 · 신해일 큐레이션</span>
+    </header>
+
+    <!-- 이미지 자동 교대 히어로 배너 -->
+    <section class="hero-slider">
+        <!-- 슬라이드 1: 태양의 후예 (0~10초) -->
+        <div class="hero-slide">
+            <img src="images/Sun-banner.png" alt="태양의 후예 대표 스틸컷" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">KBS2 · 2016 · 휴먼 멜로</span>
+                <h1>태양의 후예</h1>
+                <p>낯선 땅 우르크에서 각자의 신념을 지키며 생명을 구하는 군인과 의사의 치열한 사명감과 애틋한 로맨스.</p>
+                <a href="pages/sinhaeil/Sun-overview.html" class="btn-primary">▶ 태양의 후예 보러가기</a>
+            </div>
+        </div>
+
+        <!-- 슬라이드 2: 슬기로운 의사생활 (10~20초) -->
+        <div class="hero-slide">
+            <img src="images/Hospital-banner.png" alt="슬기로운 의사생활 대표 스틸컷" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">tvN · 2020–2021 · 휴먼 메디컬</span>
+                <h1>슬기로운 의사생활</h1>
+                <p>인생의 축소판 율제병원에서 하루하루를 살아가는 사람들과 20년 지기 의대 동기 5인방의 따뜻한 일상.</p>
+                <a href="pages/sinhaeil/Hospital-overview.html" class="btn-primary">▶ 슬기로운 의사생활 보러가기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 전체 6개 작품 아카이브 그리드 -->
+    <main class="archive-container">
+        <h2 class="section-heading">에디터별 인생 작품 컬렉션</h2>
+        <p class="section-sub">각 카드를 클릭하면 작품 개요, 명장면·명대사, 대표 OST 및 심층 평론 페이지로 이동합니다.</p>
+
+        <div class="card-grid">
+            <!-- 1. 신해일 - 태양의 후예 -->
+            <article class="work-card">
+                <div>
+                    <span class="editor-chip">Editor. 신해일</span>
+                    <h3>태양의 후예</h3>
+                    <p class="work-meta">KBS2 · 2016 · 휴먼 멜로</p>
+                    <p class="work-desc">낯선 땅 우르크에서 각자의 신념을 지키며 생명을 구하는 군인과 의사의 치열한 사명감과 로맨스.</p>
+                </div>
+                <a href="pages/sinhaeil/Sun-overview.html" class="card-link highlight">태양의 후예 보러가기 →</a>
+            </article>
+
+            <!-- 2. 신해일 - 슬기로운 의사생활 -->
+            <article class="work-card">
+                <div>
+                    <span class="editor-chip">Editor. 신해일</span>
+                    <h3>슬기로운 의사생활</h3>
+                    <p class="work-meta">tvN · 2020–2021 · 휴먼 메디컬</p>
+                    <p class="work-desc">인생의 축소판 율제병원에서 하루하루를 살아가는 사람들과 20년 지기 의대 동기 5인방의 따뜻한 일상.</p>
+                </div>
+                <a href="pages/sinhaeil/Hospital-overview.html" class="card-link highlight">슬기로운 의사생활 보러가기 →</a>
+            </article>
+
+            <!-- 3. 김수예 - 응답하라 1988 -->
+            <article class="work-card">
+                <div>
+                    <span class="editor-chip">Editor. 김수예</span>
+                    <h3>응답하라 1988</h3>
+                    <p class="work-meta">tvN · 2015–2016 · 가족 코믹 멜로</p>
+                    <p class="work-desc">1988년 서울 도봉구 쌍문동 한 골목 다섯 가족의 왁자지껄한 일상과 따뜻한 이웃의 정을 그린 레트로 명작.</p>
+                </div>
+                <a href="pages/reply-1988.html" class="card-link">응답하라 1988 보러가기 →</a>
+            </article>
+
+            <!-- 4. 김수예 - 100일의 거짓말 -->
+            <article class="work-card">
+                <div>
+                    <span class="editor-chip">Editor. 김수예</span>
+                    <h3>100일의 거짓말</h3>
+                    <p class="work-meta">시대극 · 첩보 로맨스</p>
+                    <p class="work-desc">경성 최고의 소매치기가 독립군과의 거래를 통해 조선총독부 통역관으로 잠입하며 벌어지는 이야기.</p>
+                </div>
+                <a href="index.html" class="card-link">페이지 연결 예정</a>
+            </article>
+
+            <!-- 5. 박혜빈 - 눈물의 여왕 -->
+            <article class="work-card">
+                <div>
+                    <span class="editor-chip">Editor. 박혜빈</span>
+                    <h3>눈물의 여왕</h3>
+                    <p class="work-meta">tvN · 2024 · 로맨틱 코미디</p>
+                    <p class="work-desc">퀸즈 그룹 재벌 3세와 용두리 이장 아들의 아찔한 위기와 기적처럼 다시 시작되는 사랑 이야기.</p>
+                </div>
+                <a href="index.html" class="card-link">페이지 연결 예정</a>
+            </article>
+
+            <!-- 6. 박혜빈 - 멋진 신세계 -->
+            <article class="work-card">
+                <div>
+                    <span class="editor-chip">Editor. 박혜빈</span>
+                    <h3>멋진 신세계</h3>
+                    <p class="work-meta">SF · 디스토피아 고전</p>
+                    <p class="work-desc">과학 기술과 쾌락으로 통제되는 미래 사회 속에서 인간다움과 자유의 의미를 묻는 시대의 문제작.</p>
+                </div>
+                <a href="index.html" class="card-link">페이지 연결 예정</a>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>OSS 10조 웹 아카이브 프로젝트 · Pure HTML & CSS Edition</p>
+    </footer>
 </body>
 </html>
