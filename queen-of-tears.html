@@ -90,23 +90,61 @@
       font-size: 0.88rem;
       margin-bottom: 4px;
     }
-    .video-wrapper {
+
+    /* [수정됨] 유튜브 썸네일 링크 카드 스타일 */
+    .ost-thumb-card {
+      display: block;
       position: relative;
       width: 100%;
-      padding-bottom: 56.25%;
-      margin-top: 14px;
-      border-radius: 10px;
+      max-width: 680px;
+      margin: 16px auto 0;
+      border-radius: 12px;
       overflow: hidden;
+      text-decoration: none;
+      color: #ffffff;
       background-color: #000000;
+      border: 1px solid #333333;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .ost-thumb-card:hover {
+      transform: translateY(-2px);
+      border-color: #e50914;
+    }
+    .ost-thumb-img {
+      display: block;
       width: 100%;
-      height: 100%;
-      border: 0;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      opacity: 0.88;
     }
+    .ost-play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 12px 22px;
+      border-radius: 999px;
+      background-color: rgba(229, 9, 20, 0.94);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+    .ost-thumb-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background-color: #262626;
+      font-size: 0.95rem;
+    }
+    .ost-thumb-sub {
+      color: #bbbbbb;
+      font-size: 0.88rem;
+    }
+
     .ppt-footer-nav {
       display: flex;
       justify-content: space-between;
@@ -194,27 +232,33 @@
       </div>
     </section>
 
-    <!-- SLIDE 03: OST -->
+    <!-- SLIDE 03: OST (썸네일만 띄우고 링크로 이동) -->
     <section class="ppt-slide" id="s3">
       <div class="ppt-card">
         <span class="ppt-badge">SLIDE 03 / 03 · OST</span>
         <h2>분위기를 살리는 OST</h2>
         <p class="ppt-lead">
-          Crush (크러쉬) - 미안해 미워해 사랑해 (1분 4초 / 64초부터 재생)
+          Crush (크러쉬) - 미안해 미워해 사랑해 · 아래 썸네일을 누르면 유튜브에서 바로 열립니다.
         </p>
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/UIDha6_mBNA?start=64"
-            title="Crush - 미안해 미워해 사랑해 [눈물의 여왕 OST]"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <p class="ppt-lead" style="margin-top: 14px;">
-          로컬 파일(`file://`)에서 영상 임베드가 막히면
-          <a href="https://youtu.be/UIDha6_mBNA?si=6WWAe63nxOlofNqJ" target="_blank" rel="noopener noreferrer" style="color: #ff6b6b;">유튜브에서 바로 열기</a>
-          링크를 눌러 주세요.
-        </p>
+
+        <a
+          href="https://youtu.be/UIDha6_mBNA?si=6WWAe63nxOlofNqJ"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ost-thumb-card"
+        >
+          <img
+            src="https://img.youtube.com/vi/UIDha6_mBNA/hqdefault.jpg"
+            alt="Crush - 미안해 미워해 사랑해 [눈물의 여왕 OST] 썸네일"
+            class="ost-thumb-img"
+          />
+          <span class="ost-play-badge">▶ 유튜브에서 OST 듣기</span>
+          <div class="ost-thumb-caption">
+            <strong>Crush - 미안해 미워해 사랑해 [눈물의 여왕 OST]</strong>
+            <span class="ost-thumb-sub">1:04 구간 감상 추천 · 새 탭 열기 ↗</span>
+          </div>
+        </a>
+
         <div class="ppt-footer-nav">
           <a href="#s2" class="ppt-btn">← 이전 슬라이드</a>
           <a href="#s1" class="ppt-btn ppt-btn-primary">처음으로 ↺</a>
