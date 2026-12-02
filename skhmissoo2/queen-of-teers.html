@@ -90,8 +90,6 @@
       font-size: 0.88rem;
       margin-bottom: 4px;
     }
-
-    /* [수정됨] 유튜브 썸네일 링크 카드 스타일 */
     .ost-thumb-card {
       display: block;
       position: relative;
@@ -144,7 +142,6 @@
       color: #bbbbbb;
       font-size: 0.88rem;
     }
-
     .ppt-footer-nav {
       display: flex;
       justify-content: space-between;
@@ -172,21 +169,18 @@
 </head>
 <body>
   <div class="ppt-deck" id="deck">
-    <!-- SLIDE 01: Overview -->
+    <!-- SLIDE 01: 작품 아카이브 -->
     <section class="ppt-slide" id="s1">
       <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 01 / 03 · OVERVIEW</span>
+        <span class="ppt-badge">SLIDE 01 / 04 · 작품 아카이브</span>
         <h1>눈물의 여왕</h1>
         <p class="ppt-lead">
-          김수현 · 김지원 주연 · 결혼 3년 차에 위기를 맞은 백현우와 홍해인이
-          서로의 진짜 마음과 사랑을 다시 마주하게 되는 로맨스 드라마입니다.
+          김수현 · 김지원 주연 · 세기의 결혼과 위기 속 진짜 사랑을 마주하는 로맨스 큐레이션
         </p>
-        <h2>핵심 명대사</h2>
-        <blockquote class="quote-box">"네가 내 옆에 있으면, 그걸로 충분해"</blockquote>
-        <blockquote class="quote-box">"끝까지 네 편일게"</blockquote>
         <p class="ppt-lead">
-          차가운 거리감 속에 숨겨져 있던 애정과 서로를 지키려는 선택이 드러나는
-          감정선이 이 작품의 핵심 관람 포인트입니다.
+          퀸즈 그룹 상속녀 홍해인(김지원)과 용두리 이장 아들 출신 백현우(김수현),
+          결혼 3년 차에 찾아온 냉랭함과 위기 속에서 서로의 진짜 진심을 다시
+          깨달아 가는 이야기를 담은 드라마입니다.
         </p>
         <div class="ppt-footer-nav">
           <span>방향키(↓) 또는 버튼으로 이동</span>
@@ -195,10 +189,29 @@
       </div>
     </section>
 
-    <!-- SLIDE 02: Scenes -->
+    <!-- SLIDE 02: 핵심 명대사 & 줄거리 해설 -->
     <section class="ppt-slide" id="s2">
       <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 02 / 03 · SCENES</span>
+        <span class="ppt-badge">SLIDE 02 / 04 · OVERVIEW & QUOTES</span>
+        <h2>핵심 명대사 & 줄거리 해설</h2>
+        <blockquote class="quote-box">"네가 내 옆에 있으면, 그걸로 충분해"</blockquote>
+        <blockquote class="quote-box">"끝까지 네 편일게"</blockquote>
+        <p class="ppt-lead">
+          겉으로는 무심하고 차가워 보이던 거리감 뒤에 숨겨져 있던 애정과,
+          어려움 앞에서 서로를 지키고자 하는 선택이 드러나는 감정선이
+          이 작품의 핵심 관람 포인트입니다.
+        </p>
+        <div class="ppt-footer-nav">
+          <a href="#s1" class="ppt-btn">← 이전 슬라이드</a>
+          <a href="#s3" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: 주요 명장면 하이라이트 -->
+    <section class="ppt-slide" id="s3">
+      <div class="ppt-card">
+        <span class="ppt-badge">SLIDE 03 / 04 · SCENES</span>
         <h2>주요 명장면 하이라이트</h2>
 
         <div class="scene-item">
@@ -226,16 +239,16 @@
         </div>
 
         <div class="ppt-footer-nav">
-          <a href="#s1" class="ppt-btn">← 이전 슬라이드</a>
-          <a href="#s3" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
+          <a href="#s2" class="ppt-btn">← 이전 슬라이드</a>
+          <a href="#s4" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 03: OST (썸네일만 띄우고 링크로 이동) -->
-    <section class="ppt-slide" id="s3">
+    <!-- SLIDE 04: OST (썸네일 + 링크) -->
+    <section class="ppt-slide" id="s4">
       <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 03 / 03 · OST</span>
+        <span class="ppt-badge">SLIDE 04 / 04 · OST</span>
         <h2>분위기를 살리는 OST</h2>
         <p class="ppt-lead">
           Crush (크러쉬) - 미안해 미워해 사랑해 · 아래 썸네일을 누르면 유튜브에서 바로 열립니다.
@@ -260,7 +273,7 @@
         </a>
 
         <div class="ppt-footer-nav">
-          <a href="#s2" class="ppt-btn">← 이전 슬라이드</a>
+          <a href="#s3" class="ppt-btn">← 이전 슬라이드</a>
           <a href="#s1" class="ppt-btn ppt-btn-primary">처음으로 ↺</a>
         </div>
       </div>
