@@ -1,304 +1,371 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>멋진 신세계 - 슬라이드 아카이브</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background-color: #141414;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
-      overflow: hidden;
-    }
-    .ppt-deck {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow-y: auto;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-    }
-    .ppt-slide {
-      min-height: 100vh;
-      width: 100%;
-      scroll-snap-align: start;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 24px;
-    }
-    .ppt-card {
-      width: 100%;
-      max-width: 920px;
-      background-color: #1f1f1f;
-      border-left: 6px solid #e50914;
-      border-radius: 12px;
-      padding: 36px 40px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    .ppt-badge {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #e50914;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 2.2rem;
-    }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.5rem;
-    }
-    .ppt-lead {
-      color: #cccccc;
-      line-height: 1.65;
-      margin: 0 0 18px;
-    }
-    .quote-box {
-      margin: 14px 0;
-      padding: 14px 18px;
-      background-color: #2a2a2a;
-      border-left: 4px solid #e50914;
-      border-radius: 6px;
-      font-size: 1.05rem;
-      color: #f5f5f5;
-    }
-    .scene-item {
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #333333;
-    }
-    .scene-item:last-of-type {
-      border-bottom: 0;
-      margin-bottom: 8px;
-      padding-bottom: 0;
-    }
-    .scene-tag {
-      display: inline-block;
-      color: #e50914;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 4px;
-    }
-    .ost-thumb-card {
-      display: block;
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      margin: 16px auto 0;
-      border-radius: 12px;
-      overflow: hidden;
-      text-decoration: none;
-      color: #ffffff;
-      background-color: #000000;
-      border: 1px solid #333333;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .ost-thumb-card:hover {
-      transform: translateY(-2px);
-      border-color: #e50914;
-    }
-    .ost-thumb-img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      opacity: 0.88;
-    }
-    .ost-play-badge {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      padding: 12px 22px;
-      border-radius: 999px;
-      background-color: rgba(229, 9, 20, 0.94);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-      white-space: nowrap;
-    }
-    .ost-thumb-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 18px;
-      background-color: #262626;
-      font-size: 0.95rem;
-    }
-    .ost-thumb-sub {
-      color: #bbbbbb;
-      font-size: 0.88rem;
-    }
-    .ppt-footer-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid #333333;
-      gap: 12px;
-    }
-    .ppt-btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      background-color: #2f2f2f;
-      color: #ffffff;
-    }
-    .ppt-btn-primary {
-      background-color: #e50914;
-      color: #ffffff;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>멋진 신세계 | 인생 드라마 아카이브</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0f1116;
+            color: #e2e8f0;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+        }
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            text-align: left;
+            line-height: 1.75;
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #2c313c;
+        }
+        .sub-menu {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        .sub-menu a {
+            padding: 8px 18px;
+            border-radius: 20px;
+            background-color: #1e222b;
+            color: #b0b6c3;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .sub-menu a:hover,
+        .sub-menu a.active {
+            background-color: #e50914;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .drama-header {
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: rgba(229, 9, 20, 0.15);
+            color: #e50914;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .drama-title {
+            font-size: 2.1rem;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+        .drama-meta {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .section-title {
+            color: #e50914;
+            font-size: 1.4rem;
+            margin: 45px 0 18px;
+            border-left: 4px solid #e50914;
+            padding-left: 12px;
+        }
+        .section-box {
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+        .section-box h2 {
+            color: #e50914;
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 16px;
+            border-left: 4px solid #e50914;
+            padding-left: 12px;
+        }
+        /* 등장인물 카드 */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .char-card {
+            background-color: #20242e;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #2f3542;
+        }
+        .char-card h3 {
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            font-size: 1.1rem;
+        }
+        .char-role {
+            color: #e50914;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .char-card p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        /* 명장면 & 명대사 카드 */
+        .scene-card {
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            padding: 26px;
+            margin-bottom: 20px;
+        }
+        .scene-ep {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #e50914;
+            background-color: rgba(229, 9, 20, 0.14);
+            padding: 3px 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .scene-card h3 {
+            color: #ffffff;
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+        }
+        .scene-card p {
+            color: #cbd5e1;
+            margin: 0;
+            font-size: 0.96rem;
+        }
+        .quote-card {
+            background-color: #181b22;
+            border-left: 4px solid #e50914;
+            border-radius: 0 10px 10px 0;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+        }
+        .quote-line {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+        }
+        .quote-who {
+            color: #e50914;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        /* OST 카드 */
+        .ost-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ost-item {
+            background-color: #20242e;
+            padding: 18px 20px;
+            border-radius: 8px;
+            border: 1px solid #2f3542;
+        }
+        .ost-title {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin: 0 0 6px 0;
+        }
+        .ost-artist {
+            color: #e50914;
+            font-size: 0.85rem;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+        .ost-desc {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            margin: 0 0 10px 0;
+        }
+        .ost-raw-link {
+            color: #93c5fd;
+            font-size: 0.9rem;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .review-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #2c313c;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+    </style>
 </head>
 <body>
-  <div class="ppt-deck" id="deck">
-    <!-- SLIDE 01: 작품 아카이브 -->
-    <section class="ppt-slide" id="s1">
-      <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 01 / 04 · 작품 아카이브</span>
-        <h1>멋진 신세계</h1>
-        <p class="ppt-lead">
-          임지연 · 허남준 주연 · 거침없는 여자주인공과 반전 로맨스 큐레이션
-        </p>
-        <p class="ppt-lead">
-          조선 악녀 영혼이 깃든 무명배우 신서리(임지연)와 재벌 3세 차세계(허남준)의
-          아슬아슬한 충돌과 설렘을 담은 로맨틱 코미디입니다.
-        </p>
-        <div class="ppt-footer-nav">
-          <span>방향키(↓) 또는 버튼으로 이동</span>
-          <a href="#s2" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
-        </div>
-      </div>
-    </section>
+    <div class="page-wrapper">
+        <!-- 상단 홈 이동 바 -->
+        <nav class="top-nav">
+            <a href="../../index.html" style="color: #e50914; text-decoration: none; font-weight: bold;">← 메인 아카이브로 돌아가기</a>
+            <span style="color: #9ca3af; font-size: 0.9rem;">Editor. 박혜빈</span>
+        </nav>
 
-    <!-- SLIDE 02: 핵심 명대사 & 명장면 해설 -->
-    <section class="ppt-slide" id="s2">
-      <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 02 / 04 · OVERVIEW & QUOTES</span>
-        <h2>핵심 명대사 & 명장면 해설</h2>
-        <blockquote class="quote-box">"타임 이즈 골드"</blockquote>
-        <blockquote class="quote-box">"나랑 두근두근하자"</blockquote>
-        <p class="ppt-lead">
-          과장된 상황극과 진심이 묻어나는 장면의 온도 차가 이 작품의 관람 포인트입니다.
-          신서리의 거침없는 행동에 차세계가 휘말리면서도 점차 마음을 여는 순간들이
-          캐릭터의 관계 변화를 선명하게 보여줍니다.
-        </p>
-        <div class="ppt-footer-nav">
-          <a href="#s1" class="ppt-btn">← 이전 슬라이드</a>
-          <a href="#s3" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 03: 주요 명장면 하이라이트 -->
-    <section class="ppt-slide" id="s3">
-      <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 03 / 04 · SCENES</span>
-        <h2>주요 명장면 하이라이트</h2>
-
-        <div class="scene-item">
-          <span class="scene-tag">SCENE 01 · 거침없는 첫 등장</span>
-          <p class="ppt-lead">
-            예상을 깨는 당돌한 에너지와 유쾌한 티키타카로 극의 분위기를 단숨에
-            끌어올리는 장면입니다.
-          </p>
+        <!-- 섹션 바로가기 메뉴 -->
+        <div class="sub-menu">
+            <a href="#overview" class="active">1. 작품 개요 & 인물</a>
+            <a href="#scenes">2. 명장면 & 명대사</a>
+            <a href="#ost">3. 대표 OST & 평론</a>
         </div>
 
-        <div class="scene-item">
-          <span class="scene-tag">SCENE 02 · 반전과 설렘의 교차</span>
-          <p class="ppt-lead">
-            티격태격하던 두 사람의 거리감이 좁혀지며 묘한 설렘과 감정 변화가
-            드러나는 핵심 순간입니다.
-          </p>
+        <!-- 작품 타이틀 헤더 -->
+        <header class="drama-header">
+            <span class="badge">SBS 판타지 로맨스 · 2026</span>
+            <h1 class="drama-title">멋진 신세계 (Brave New World)</h1>
+            <p class="drama-meta">극본: 강현주 | 연출: 한태섭 | 출연: 임지연, 허남준, 장승조, 이세희</p>
+        </header>
+
+        <!-- [1] 작품 개요 & 등장인물 -->
+        <div id="overview">
+            <section class="section-box">
+                <h2>시놉시스 & 기획 의도</h2>
+                <p>
+                    희대의 조선 악녀 '강단심'의 영혼이 빙의된 무명 배우 신서리와 대한민국 최고의 악질 재벌 차세계가 얽히며 펼쳐지는 혐관(혐오 관계) 판타지 로맨스 드라마입니다. 
+                    거침없는 독설과 예측 불가한 행동으로 재벌가의 질서를 뒤흔드는 신서리와, 차갑고 계산적이지만 점차 그녀에게 스며드는 차세계의 아슬아슬하고 유쾌한 공조와 로맨스를 그려냈습니다.
+                </p>
+            </section>
+
+            <section class="section-box">
+                <h2>주요 등장인물</h2>
+                <div class="char-grid">
+                    <div class="char-card">
+                        <h3>신서리 / 강단심 (임지연)</h3>
+                        <span class="char-role">무명 배우 · 조선 악녀 영혼 빙의</span>
+                        <p>조선을 뒤흔든 악녀 강단심의 기개가 깃든 인물로, 위기 앞에서도 눈치 보지 않고 정면 돌파하는 당당하고 입체적인 매력을 지녔습니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>차세계 (허남준)</h3>
+                        <span class="char-role">차일그룹 후계자 · 악질 재벌</span>
+                        <p>냉철하고 까칠한 성격을 가진 재벌 3세로, 자신과 정면으로 부딪치는 신서리를 만나면서 예상치 못한 감정의 균열을 겪게 됩니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>최문도 (장승조)</h3>
+                        <span class="char-role">차일그룹 핵심 경영진</span>
+                        <p>차세계와 미묘한 대립 구도를 형성하며 그룹 내 권력 다툼과 사건의 긴장감을 높이는 인물입니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>윤지효 (이세희)</h3>
+                        <span class="char-role">신서리의 주변 인물</span>
+                        <p>서리의 비밀과 변화 과정을 가까이서 지켜보며 극의 감정선과 관계 구도에 다채로운 결을 더하는 인물입니다.</p>
+                    </div>
+                </div>
+            </section>
         </div>
 
-        <div class="ppt-footer-nav">
-          <a href="#s2" class="ppt-btn">← 이전 슬라이드</a>
-          <a href="#s4" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
+        <!-- [2] 명장면 & 명대사 -->
+        <div id="scenes">
+            <h2 class="section-title">인상 깊은 명장면 & 연출 포인트</h2>
+
+            <article class="scene-card">
+                <span class="scene-ep">SCENE 01 · 악녀의 귀환과 첫 대면</span>
+                <h3>재벌가의 규칙을 단숨에 깨뜨린 거침없는 한 수</h3>
+                <p>
+                    무명 배우의 몸으로 깨어난 강단심이 현대 재벌가의 위선과 압박 앞에서도 한 치도 물러서지 않고 맞받아치는 장면입니다. 
+                    사극 톤의 서늘한 카리스마와 현대적 상황이 교차하며 작품 특유의 통쾌한 분위기를 각인시킵니다.
+                </p>
+            </article>
+
+            <article class="scene-card">
+                <span class="scene-ep">SCENE 02 · 위기 속 공조와 혐관 텐션</span>
+                <h3>서로를 경계하던 두 사람이 같은 편에 서는 순간</h3>
+                <p>
+                    사사건건 부딪치던 신서리와 차세계가 공통의 적을 상대하기 위해 손을 잡으며 팽팽한 긴장감 속에 묘한 신뢰를 쌓아가는 장면입니다. 
+                    날 선 대화 속에 스며드는 미묘한 감정 변화가 돋보입니다.
+                </p>
+            </article>
+
+            <article class="scene-card">
+                <span class="scene-ep">SCENE 03 · 빙의의 비밀과 진심의 마주침</span>
+                <h3>가면 뒤에 숨겨진 진짜 마음을 마주한 밤</h3>
+                <p>
+                    화려하고 독한 겉모습 뒤에 숨겨진 서로의 외로움을 알아본 두 사람이 솔직한 감정을 드러내는 장면입니다. 
+                    코믹한 티키타카를 넘어 깊은 서사적 울림으로 전환되는 핵심 대목입니다.
+                </p>
+            </article>
+
+            <h2 class="section-title">기억에 남는 명대사 아카이브</h2>
+
+            <div class="quote-card">
+                <p class="quote-line">"이곳의 법도가 무엇이든, 내 앞길을 막는 자는 내가 직접 정리할 뿐이다."</p>
+                <p class="quote-who">— 신서리 / 강단심</p>
+            </div>
+
+            <div class="quote-card">
+                <p class="quote-line">"네가 누구든 상관없어. 내 옆에서 판을 흔들 사람은 너 하나로 충분하니까."</p>
+                <p class="quote-who">— 차세계</p>
+            </div>
+
+            <div class="quote-card">
+                <p class="quote-line">"악녀라 불려도 좋다. 내가 지키고 싶은 사람을 지킬 수만 있다면."</p>
+                <p class="quote-who">— 신서리</p>
+            </div>
         </div>
-      </div>
-    </section>
 
-    <!-- SLIDE 04: OST (썸네일 + 링크) -->
-    <section class="ppt-slide" id="s4">
-      <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 04 / 04 · OST</span>
-        <h2>분위기를 살리는 OST</h2>
-        <p class="ppt-lead">
-          작품의 분위기와 어울리는 OST · 아래 썸네일을 누르면 유튜브에서 바로 열립니다.
-        </p>
+        <!-- [3] 대표 OST & 평론 -->
+        <div id="ost">
+            <h2 class="section-title">대표 OST & 에디터 평론</h2>
 
-        <a
-          href="https://youtu.be/lv1DwRHW8EQ"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ost-thumb-card"
-        >
-          <img
-            src="https://img.youtube.com/vi/lv1DwRHW8EQ/hqdefault.jpg"
-            alt="멋진 신세계 OST 썸네일"
-            class="ost-thumb-img"
-          />
-          <span class="ost-play-badge">▶ 유튜브에서 OST 듣기</span>
-          <div class="ost-thumb-caption">
-            <strong>멋진 신세계 OST</strong>
-            <span class="ost-thumb-sub">유튜브에서 바로 감상 · 새 탭 열기 ↗</span>
-          </div>
-        </a>
+            <section class="section-box">
+                <h2>대표 OST 큐레이션</h2>
 
-        <div class="ppt-footer-nav">
-          <a href="#s3" class="ppt-btn">← 이전 슬라이드</a>
-          <a href="#s1" class="ppt-btn ppt-btn-primary">처음으로 ↺</a>
+                <div class="ost-list">
+                    <div class="ost-item">
+                        <h3 class="ost-title">1. 멋진 신세계 메인 테마 <span class="ost-artist">SBS 드라마 OST</span></h3>
+                        <p class="ost-desc">조선 악녀의 강렬한 카리스마와 판타지 로맨스의 긴장감을 극대화하는 대표 사운드트랙입니다.</p>
+                        <a href="https://www.youtube.com/results?search_query=드라마+멋진+신세계+OST" target="_blank" rel="noopener noreferrer" class="ost-raw-link">유튜브에서 듣기 →</a>
+                    </div>
+
+                    <div class="ost-item">
+                        <h3 class="ost-title">2. 신서리 & 차세계 로맨스 테마 <span class="ost-artist">SBS 드라마 OST</span></h3>
+                        <p class="ost-desc">혐관에서 설렘으로 변해가는 두 인물의 감정선을 섬세하고 애틋하게 받쳐 주는 곡입니다.</p>
+                        <a href="https://www.youtube.com/results?search_query=멋진+신세계+임지연+허남준+OST" target="_blank" rel="noopener noreferrer" class="ost-raw-link">유튜브에서 듣기 →</a>
+                    </div>
+
+                    <div class="ost-item">
+                        <h3 class="ost-title">3. 멋진 신세계 스페셜 클립 & 하이라이트 <span class="ost-artist">SBS Catch</span></h3>
+                        <p class="ost-desc">주요 명장면과 두 배우의 호흡이 돋보이는 공식 하이라이트 영상을 함께 감상할 수 있습니다.</p>
+                        <a href="https://www.youtube.com/results?search_query=멋진+신세계+하이라이트+SBS" target="_blank" rel="noopener noreferrer" class="ost-raw-link">유튜브에서 보기 →</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-box">
+                <h2>에디터 총평: 사극의 기개와 현대 로맨스가 만난 통쾌한 판타지</h2>
+                <p>
+                    《멋진 신세계》는 조선 악녀의 빙의라는 판타지 설정을 현대 재벌가 로맨스와 결합해 통쾌한 카타르시스와 설렘을 동시에 선사하는 작품입니다. 
+                    임지연과 허남준의 밀도 높은 연기 호흡이 인물 간의 혐관 텐션을 생동감 있게 살려내며, 매회 예측할 수 없는 전개와 감각적인 연출로 강한 몰입감을 만들어 냅니다.
+                </p>
+                <div class="review-footer">
+                    박혜빈 · 평점 ★★★★★ (5.0 / 5.0)
+                </div>
+            </section>
         </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    (function () {
-      const deck = document.getElementById("deck");
-      const slides = Array.from(document.querySelectorAll(".ppt-slide"));
-      if (!deck || !slides.length) return;
-
-      function currentIndex() {
-        const top = deck.scrollTop;
-        const h = deck.clientHeight || window.innerHeight;
-        let idx = Math.round(top / h);
-        return Math.max(0, Math.min(slides.length - 1, idx));
-      }
-
-      function goTo(idx) {
-        const target = Math.max(0, Math.min(slides.length - 1, idx));
-        slides[target].scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowDown" || e.key === "PageDown") {
-          e.preventDefault();
-          goTo(currentIndex() + 1);
-        } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-          e.preventDefault();
-          goTo(currentIndex() - 1);
-        }
-      });
-    })();
-  </script>
+    </div>
 </body>
 </html>
