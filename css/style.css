@@ -21,3 +21,89 @@ a {
 a:hover {
     color: #e50914;              /* 마우스 올렸을 때 넷플릭스 레드 반응 */
 }
+/* 기존 넷플릭스 테마 위에 얹는 공통 레이아웃 & UI 스타일 */
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto 36px;
+  padding: 16px 20px;
+  background-color: #1f1f1f;
+  border-bottom: 1px solid #333333;
+  border-radius: 8px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.work-card {
+  background-color: #1f1f1f;
+  border: 1px solid #333333;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+  border-color: #e50914;
+}
+
+.detail-box {
+  background-color: #1f1f1f;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.detail-box h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-size: 1.25rem;
+  border-left: 4px solid #e50914;
+  padding-left: 12px;
+}
+
+.quote-box {
+  margin: 16px 0;
+  padding: 16px 20px;
+  background-color: #141414;
+  border-left: 4px solid #e50914;
+  border-radius: 6px;
+  font-style: italic;
+}
+
+.site-footer {
+  margin-top: 48px;
+  padding: 24px 20px;
+  border-top: 1px solid #333333;
+  color: #a3a3a3;
+  font-size: 0.9rem;
+}
