@@ -1,313 +1,383 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>눈물의 여왕 - 슬라이드 아카이브</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background-color: #141414;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
-      overflow: hidden;
-    }
-    .ppt-deck {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow-y: auto;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-    }
-    .ppt-slide {
-      min-height: 100vh;
-      width: 100%;
-      scroll-snap-align: start;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 24px;
-    }
-    .ppt-card {
-      width: 100%;
-      max-width: 920px;
-      background-color: #1f1f1f;
-      border-left: 6px solid #e50914;
-      border-radius: 12px;
-      padding: 36px 40px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    .ppt-badge {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #e50914;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 2.2rem;
-    }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.5rem;
-    }
-    .ppt-lead {
-      color: #cccccc;
-      line-height: 1.65;
-      margin: 0 0 18px;
-    }
-    .quote-box {
-      margin: 14px 0;
-      padding: 14px 18px;
-      background-color: #2a2a2a;
-      border-left: 4px solid #e50914;
-      border-radius: 6px;
-      font-size: 1.05rem;
-      color: #f5f5f5;
-    }
-    .scene-item {
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #333333;
-    }
-    .scene-item:last-of-type {
-      border-bottom: 0;
-      margin-bottom: 8px;
-      padding-bottom: 0;
-    }
-    .scene-tag {
-      display: inline-block;
-      color: #e50914;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 4px;
-    }
-    .ost-thumb-card {
-      display: block;
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      margin: 16px auto 0;
-      border-radius: 12px;
-      overflow: hidden;
-      text-decoration: none;
-      color: #ffffff;
-      background-color: #000000;
-      border: 1px solid #333333;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .ost-thumb-card:hover {
-      transform: translateY(-2px);
-      border-color: #e50914;
-    }
-    .ost-thumb-img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      opacity: 0.88;
-    }
-    .ost-play-badge {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      padding: 12px 22px;
-      border-radius: 999px;
-      background-color: rgba(229, 9, 20, 0.94);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-      white-space: nowrap;
-    }
-    .ost-thumb-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 18px;
-      background-color: #262626;
-      font-size: 0.95rem;
-    }
-    .ost-thumb-sub {
-      color: #bbbbbb;
-      font-size: 0.88rem;
-    }
-    .ppt-footer-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid #333333;
-      gap: 12px;
-    }
-    .ppt-btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      background-color: #2f2f2f;
-      color: #ffffff;
-    }
-    .ppt-btn-primary {
-      background-color: #e50914;
-      color: #ffffff;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>눈물의 여왕 | 인생 드라마 아카이브</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0f1116;
+            color: #e2e8f0;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+        }
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            text-align: left;
+            line-height: 1.75;
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #2c313c;
+        }
+        .sub-menu {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        .sub-menu a {
+            padding: 8px 18px;
+            border-radius: 20px;
+            background-color: #1e222b;
+            color: #b0b6c3;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .sub-menu a:hover,
+        .sub-menu a.active {
+            background-color: #e50914;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .drama-header {
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: rgba(229, 9, 20, 0.15);
+            color: #e50914;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .drama-title {
+            font-size: 2.1rem;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+        .drama-meta {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .section-title {
+            color: #e50914;
+            font-size: 1.4rem;
+            margin: 45px 0 18px;
+            border-left: 4px solid #e50914;
+            padding-left: 12px;
+        }
+        .section-box {
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+        .section-box h2 {
+            color: #e50914;
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 16px;
+            border-left: 4px solid #e50914;
+            padding-left: 12px;
+        }
+        /* 등장인물 카드 */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .char-card {
+            background-color: #20242e;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #2f3542;
+        }
+        .char-card h3 {
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            font-size: 1.1rem;
+        }
+        .char-role {
+            color: #e50914;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .char-card p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        /* 명장면 & 명대사 카드 */
+        .scene-card {
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            padding: 26px;
+            margin-bottom: 20px;
+        }
+        .scene-ep {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #e50914;
+            background-color: rgba(229, 9, 20, 0.14);
+            padding: 3px 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .scene-card h3 {
+            color: #ffffff;
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+        }
+        .scene-card p {
+            color: #cbd5e1;
+            margin: 0;
+            font-size: 0.96rem;
+        }
+        .quote-card {
+            background-color: #181b22;
+            border-left: 4px solid #e50914;
+            border-radius: 0 10px 10px 0;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+        }
+        .quote-line {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+        }
+        .quote-who {
+            color: #e50914;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        /* OST & 유튜브 임베드 */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid #2f3542;
+            margin-bottom: 20px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .ost-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ost-item {
+            background-color: #20242e;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid #2f3542;
+        }
+        .ost-title {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin: 0 0 6px 0;
+        }
+        .ost-artist {
+            color: #e50914;
+            font-size: 0.85rem;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+        .ost-desc {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            margin: 0;
+        }
+        .review-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #2c313c;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+    </style>
 </head>
 <body>
-  <div class="ppt-deck" id="deck">
-    <!-- SLIDE 01: 작품 아카이브 -->
-    <section class="ppt-slide" id="s1">
-      <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 01 / 04 · 작품 아카이브</span>
-        <h1>눈물의 여왕</h1>
-        <p class="ppt-lead">
-          김수현 · 김지원 주연 · 세기의 결혼과 위기 속 진짜 사랑을 마주하는 로맨스 큐레이션
-        </p>
-        <p class="ppt-lead">
-          퀸즈 그룹 상속녀 홍해인(김지원)과 용두리 이장 아들 출신 백현우(김수현),
-          결혼 3년 차에 찾아온 냉랭함과 위기 속에서 서로의 진짜 진심을 다시
-          깨달아 가는 이야기를 담은 드라마입니다.
-        </p>
-        <div class="ppt-footer-nav">
-          <span>방향키(↓) 또는 버튼으로 이동</span>
-          <a href="#s2" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
-        </div>
-      </div>
-    </section>
+    <div class="page-wrapper">
+        <!-- 상단 홈 이동 바 -->
+        <nav class="top-nav">
+            <a href="../../index.html" style="color: #e50914; text-decoration: none; font-weight: bold;">← 메인 아카이브로 돌아가기</a>
+            <span style="color: #9ca3af; font-size: 0.9rem;">Editor. 박혜빈</span>
+        </nav>
 
-    <!-- SLIDE 02: 핵심 명대사 & 줄거리 해설 -->
-    <section class="ppt-slide" id="s2">
-      <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 02 / 04 · OVERVIEW & QUOTES</span>
-        <h2>핵심 명대사 & 줄거리 해설</h2>
-        <blockquote class="quote-box">"네가 내 옆에 있으면, 그걸로 충분해"</blockquote>
-        <blockquote class="quote-box">"끝까지 네 편일게"</blockquote>
-        <p class="ppt-lead">
-          겉으로는 무심하고 차가워 보이던 거리감 뒤에 숨겨져 있던 애정과,
-          어려움 앞에서 서로를 지키고자 하는 선택이 드러나는 감정선이
-          이 작품의 핵심 관람 포인트입니다.
-        </p>
-        <div class="ppt-footer-nav">
-          <a href="#s1" class="ppt-btn">← 이전 슬라이드</a>
-          <a href="#s3" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 03: 주요 명장면 하이라이트 -->
-    <section class="ppt-slide" id="s3">
-      <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 03 / 04 · SCENES</span>
-        <h2>주요 명장면 하이라이트</h2>
-
-        <div class="scene-item">
-          <span class="scene-tag">SCENE 01 · 관계의 균열과 거리감</span>
-          <p class="ppt-lead">
-            말로는 무심하게 굴지만 속으로는 서로를 신경 쓰는 백현우와 홍해인의
-            미묘한 온도 차와 시선 처리가 돋보이는 장면입니다.
-          </p>
+        <!-- 섹션 바로가기 메뉴 (한 페이지 내 이동) -->
+        <div class="sub-menu">
+            <a href="#overview" class="active">1. 작품 개요 & 인물</a>
+            <a href="#scenes">2. 명장면 & 명대사</a>
+            <a href="#ost">3. 대표 OST & 평론</a>
         </div>
 
-        <div class="scene-item">
-          <span class="scene-tag">SCENE 02 · 위기 속 진심의 발견</span>
-          <p class="ppt-lead">
-            예기치 못한 위기 앞에서 방어적이던 태도가 허물어지고, 상대의 입장을
-            헤아리게 되는 전환점입니다.
-          </p>
+        <!-- 작품 타이틀 헤더 -->
+        <header class="drama-header">
+            <span class="badge">tvN 로맨틱 코미디 · 2024</span>
+            <h1 class="drama-title">눈물의 여왕 (Queen of Tears)</h1>
+            <p class="drama-meta">극본: 박지은 | 연출: 장영우, 김희원 | 출연: 김수현, 김지원, 박성훈, 곽동연, 이주빈</p>
+        </header>
+
+        <!-- [1] 작품 개요 & 등장인물 -->
+        <div id="overview">
+            <section class="section-box">
+                <h2>시놉시스 & 기획 의도</h2>
+                <p>
+                    퀸즈 그룹 재벌 3세이자 백화점의 여왕 홍해인과 용두리 이장 아들이자 슈퍼마켓 왕자 백현우가 결혼 3년 차에 맞은 아찔한 위기와 기적처럼 다시 시작되는 사랑 이야기를 담은 드라마입니다. 
+                    서로 다른 세계에서 자란 두 사람이 오해와 상처를 딛고 삶의 끝자락에서 진정한 사랑의 의미를 깨닫는 과정을 섬세하고 유머러스하게 그려냈습니다.
+                </p>
+            </section>
+
+            <section class="section-box">
+                <h2>주요 등장인물</h2>
+                <div class="char-grid">
+                    <div class="char-card">
+                        <h3>백현우 (김수현)</h3>
+                        <span class="char-role">퀸즈 그룹 법무이사 · 변호사</span>
+                        <p>서울대 법대 출신의 엘리트지만 처가살이에 지쳐 이혼을 결심하던 중, 해인의 병을 알게 되며 다시 그녀를 지키기 위해 모든 것을 내던집니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>홍해인 (김지원)</h3>
+                        <span class="char-role">퀸즈 백화점 사장 · 재벌 3세</span>
+                        <p>차갑고 도도한 완벽주의자처럼 보이지만 내면에는 누구보다 여리고 따뜻한 진심을 품은 인물로, 현우를 통해 삶의 온기를 되찾습니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>윤은성 (박성훈)</h3>
+                        <span class="char-role">월가 애널리스트 출신 투자자</span>
+                        <p>해인을 향한 집착과 야망으로 퀸즈 그룹을 위협하며 두 사람의 관계에 팽팽한 긴장감을 불어넣는 인물입니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>홍수철 (곽동연)</h3>
+                        <span class="char-role">퀸즈마트 대표 · 해인의 남동생</span>
+                        <p>철없어 보이지만 가족과 아내 다혜를 향한 순수한 사랑만큼은 진심인 인물로, 위기 속에서 한층 성장해 나갑니다.</p>
+                    </div>
+                </div>
+            </section>
         </div>
 
-        <div class="scene-item">
-          <span class="scene-tag">SCENE 03 · 다시 마주한 선택</span>
-          <p class="ppt-lead">
-            오해와 두려움을 지나 다시 서로에게 걸어가는 순간이 따뜻한 울림을
-            남깁니다.
-          </p>
+        <!-- [2] 명장면 & 명대사 -->
+        <div id="scenes">
+            <h2 class="section-title">인상 깊은 명장면 & 연출 포인트</h2>
+
+            <article class="scene-card">
+                <span class="scene-ep">EP.06 · 독일 상수시 궁전 계단 씬</span>
+                <h3>흔들린 마음 끝에서 마주한 진심의 재회</h3>
+                <p>
+                    이혼 합의서 사건 이후 독일에서 홀로 시간을 보내던 홍해인 앞에 백현우가 찾아오며 두 사람의 감정이 정면으로 부딪히는 장면입니다. 
+                    상처와 오해 속에서도 서로를 향한 애틋함이 묻어나며 관계 변화의 전환점을 만들어 냅니다.
+                </p>
+            </article>
+
+            <article class="scene-card">
+                <span class="scene-ep">EP.11 · 가족과 취재진 앞 고백 씬</span>
+                <h3>기억이 흐려지기 전 남긴 가장 솔직한 마음</h3>
+                <p>
+                    병세가 깊어지며 순간순간 혼란을 겪는 상황에서도, 홍해인이 백현우를 향한 자신의 사랑을 숨기지 않고 털어놓는 장면입니다. 
+                    그동안 단단한 껍질 뒤에 감춰 두었던 진심이 드러나며 시청자들에게 깊은 여운을 남깁니다.
+                </p>
+            </article>
+
+            <article class="scene-card">
+                <span class="scene-ep">EP.14 · 수술 앞둔 약속 씬</span>
+                <h3>모든 기억을 잃어도 다시 시작하겠다는 다짐</h3>
+                <p>
+                    수술 이후 기억을 잃을지도 모른다는 두려움에 놓인 홍해인 곁에서 백현우가 묵묵히 손을 잡아 주는 장면입니다. 
+                    곁을 지키겠다는 약속을 통해 두 사람의 사랑이 한층 깊어졌음을 보여줍니다.
+                </p>
+            </article>
+
+            <h2 class="section-title">기억에 남는 명대사 아카이브</h2>
+
+            <div class="quote-card">
+                <p class="quote-line">"집에 가자. 우리 같이 집에 가자, 해인아."</p>
+                <p class="quote-who">— 백현우 (6화, 독일에서 홍해인을 찾아내며)</p>
+            </div>
+
+            <div class="quote-card">
+                <p class="quote-line">"사랑해. 처음 봤을 때부터 지금까지, 내가 사랑한 건 너 하나뿐이었어."</p>
+                <p class="quote-who">— 홍해인 (11화, 진심을 고백하며)</p>
+            </div>
+
+            <div class="quote-card">
+                <p class="quote-line">"기억이 다 사라져도 괜찮아. 내가 처음부터 다시 네 옆에 있을 테니까."</p>
+                <p class="quote-who">— 백현우 (14화, 수술을 앞둔 홍해인을 안심시키며)</p>
+            </div>
         </div>
 
-        <div class="ppt-footer-nav">
-          <a href="#s2" class="ppt-btn">← 이전 슬라이드</a>
-          <a href="#s4" class="ppt-btn ppt-btn-primary">다음 슬라이드 →</a>
+        <!-- [3] 대표 OST & 평론 -->
+        <div id="ost">
+            <h2 class="section-title">대표 OST & 에디터 평론</h2>
+
+            <section class="section-box">
+                <h2>대표 OST 큐레이션</h2>
+                <div class="video-container">
+                    <!-- 유튜브에서 원하는 눈물의 여왕 OST 검색 후 공유 > 퍼가기(Embed) 주소로 교체 가능 -->
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="눈물의 여왕 OST 큐레이션" allowfullscreen></iframe>
+                </div>
+
+                <div class="ost-list">
+                    <div class="ost-item">
+                        <h3 class="ost-title">1. 미안해 미워해 사랑해 <span class="ost-artist">Crush (크러쉬)</span></h3>
+                        <p class="ost-desc">서로를 향한 복잡한 미안함과 애틋한 진심을 서정적인 멜로디와 섬세한 보컬로 담아내며 극의 감정을 대표하는 메인 테마곡입니다.</p>
+                    </div>
+                    <div class="ost-item">
+                        <h3 class="ost-title">2. 자꾸만 웃게 돼 <span class="ost-artist">부석순 (SEVENTEEN)</span></h3>
+                        <p class="ost-desc">현우와 해인의 설레는 순간과 유쾌한 케미스트리를 밝고 경쾌한 사운드로 살려주는 곡입니다.</p>
+                    </div>
+                    <div class="ost-item">
+                        <h3 class="ost-title">3. 멈춰줘 <span class="ost-artist">헤이즈 (Heize)</span></h3>
+                        <p class="ost-desc">시간이 멈추길 바라는 간절한 마음을 담담하면서도 깊이 있는 음색으로 풀어내며 엔딩의 여운을 극대화합니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-box">
+                <h2>에디터 총평: 위기 속에서 다시 피어나는 진심의 무게</h2>
+                <p>
+                    《눈물의 여왕》은 낯설고 거리감이 느껴지던 관계가 현실의 위기를 지나며 서로를 이해하고 지켜내는 과정을 유머와 진지함의 균형 속에 풀어낸 작품입니다. 
+                    각자의 상처와 방어기제를 내려놓고 다시 손을 잡는 순간들이 쌓이면서, 사랑이란 완벽한 조건이 아니라 곁에 남겠다는 선택임을 또렷하게 보여줍니다. 
+                    감정의 진폭을 섬세하게 받쳐 주는 OST와 인물 간의 관계 서사가 맞물리며 긴 여운을 남깁니다.
+                </p>
+                <div class="review-footer">
+                    박혜빈 · 평점 ★★★★★ (5.0 / 5.0)
+                </div>
+            </section>
         </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 04: OST (썸네일 + 링크) -->
-    <section class="ppt-slide" id="s4">
-      <div class="ppt-card">
-        <span class="ppt-badge">SLIDE 04 / 04 · OST</span>
-        <h2>분위기를 살리는 OST</h2>
-        <p class="ppt-lead">
-          Crush (크러쉬) - 미안해 미워해 사랑해 · 아래 썸네일을 누르면 유튜브에서 바로 열립니다.
-        </p>
-
-        <a
-          href="https://youtu.be/UIDha6_mBNA?si=6WWAe63nxOlofNqJ"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ost-thumb-card"
-        >
-          <img
-            src="https://img.youtube.com/vi/UIDha6_mBNA/hqdefault.jpg"
-            alt="Crush - 미안해 미워해 사랑해 [눈물의 여왕 OST] 썸네일"
-            class="ost-thumb-img"
-          />
-          <span class="ost-play-badge">▶ 유튜브에서 OST 듣기</span>
-          <div class="ost-thumb-caption">
-            <strong>Crush - 미안해 미워해 사랑해 [눈물의 여왕 OST]</strong>
-            <span class="ost-thumb-sub">1:04 구간 감상 추천 · 새 탭 열기 ↗</span>
-          </div>
-        </a>
-
-        <div class="ppt-footer-nav">
-          <a href="#s3" class="ppt-btn">← 이전 슬라이드</a>
-          <a href="#s1" class="ppt-btn ppt-btn-primary">처음으로 ↺</a>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    (function () {
-      const deck = document.getElementById("deck");
-      const slides = Array.from(document.querySelectorAll(".ppt-slide"));
-      if (!deck || !slides.length) return;
-
-      function currentIndex() {
-        const top = deck.scrollTop;
-        const h = deck.clientHeight || window.innerHeight;
-        let idx = Math.round(top / h);
-        return Math.max(0, Math.min(slides.length - 1, idx));
-      }
-
-      function goTo(idx) {
-        const target = Math.max(0, Math.min(slides.length - 1, idx));
-        slides[target].scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowDown" || e.key === "PageDown") {
-          e.preventDefault();
-          goTo(currentIndex() + 1);
-        } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-          e.preventDefault();
-          goTo(currentIndex() - 1);
-        }
-      });
-    })();
-  </script>
+    </div>
 </body>
 </html>
