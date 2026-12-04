@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>눈물의 여왕 | 인생 드라마 아카이브</title>
-    <link rel="stylesheet" href="../../css/style.css">
     <style>
         html {
             scroll-behavior: smooth;
@@ -162,4 +161,212 @@
             border-left: 4px solid #e50914;
             border-radius: 0 10px 10px 0;
             padding: 22px 26px;
-            margin-bottom: 18px
+            margin-bottom: 18px;
+        }
+        .quote-line {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+        }
+        .quote-who {
+            color: #e50914;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        /* OST 카드 */
+        .ost-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ost-item {
+            background-color: #20242e;
+            padding: 18px 20px;
+            border-radius: 8px;
+            border: 1px solid #2f3542;
+        }
+        .ost-title {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin: 0 0 6px 0;
+        }
+        .ost-artist {
+            color: #e50914;
+            font-size: 0.85rem;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+        .ost-desc {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            margin: 0 0 10px 0;
+        }
+        .ost-raw-link {
+            color: #93c5fd;
+            font-size: 0.9rem;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .review-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #2c313c;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- 상단 홈 이동 바 -->
+        <nav class="top-nav">
+            <a href="../../index.html" style="color: #e50914; text-decoration: none; font-weight: bold;">← 메인 아카이브로 돌아가기</a>
+            <span style="color: #9ca3af; font-size: 0.9rem;">Editor. 박혜빈</span>
+        </nav>
+
+        <!-- 섹션 바로가기 메뉴 -->
+        <div class="sub-menu">
+            <a href="#overview" class="active">1. 작품 개요 & 인물</a>
+            <a href="#scenes">2. 명장면 & 명대사</a>
+            <a href="#ost">3. 대표 OST & 평론</a>
+        </div>
+
+        <!-- 작품 타이틀 헤더 -->
+        <header class="drama-header">
+            <span class="badge">tvN 로맨틱 코미디 · 2024</span>
+            <h1 class="drama-title">눈물의 여왕 (Queen of Tears)</h1>
+            <p class="drama-meta">극본: 박지은 | 연출: 장영우, 김희원 | 출연: 김수현, 김지원, 박성훈, 곽동연, 이주빈</p>
+        </header>
+
+        <!-- [1] 작품 개요 & 등장인물 -->
+        <div id="overview">
+            <section class="section-box">
+                <h2>시놉시스 & 기획 의도</h2>
+                <p>
+                    퀸즈 그룹 재벌 3세이자 백화점의 여왕 홍해인과 용두리 이장 아들이자 슈퍼마켓 왕자 백현우가 결혼 3년 차에 맞은 아찔한 위기와 기적처럼 다시 시작되는 사랑 이야기를 담은 드라마입니다. 
+                    서로 다른 세계에서 자란 두 사람이 오해와 상처를 딛고 삶의 끝자락에서 진정한 사랑의 의미를 깨닫는 과정을 섬세하고 유머러스하게 그려냈습니다.
+                </p>
+            </section>
+
+            <section class="section-box">
+                <h2>주요 등장인물</h2>
+                <div class="char-grid">
+                    <div class="char-card">
+                        <h3>백현우 (김수현)</h3>
+                        <span class="char-role">퀸즈 그룹 법무이사 · 변호사</span>
+                        <p>서울대 법대 출신의 엘리트지만 처가살이에 지쳐 이혼을 결심하던 중, 해인의 병을 알게 되며 다시 그녀를 지키기 위해 모든 것을 내던집니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>홍해인 (김지원)</h3>
+                        <span class="char-role">퀸즈 백화점 사장 · 재벌 3세</span>
+                        <p>차갑고 도도한 완벽주의자처럼 보이지만 내면에는 누구보다 여리고 따뜻한 진심을 품은 인물로, 현우를 통해 삶의 온기를 되찾습니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>윤은성 (박성훈)</h3>
+                        <span class="char-role">월가 애널리스트 출신 투자자</span>
+                        <p>해인을 향한 집착과 야망으로 퀸즈 그룹을 위협하며 두 사람의 관계에 팽팽한 긴장감을 불어넣는 인물입니다.</p>
+                    </div>
+                    <div class="char-card">
+                        <h3>홍수철 (곽동연)</h3>
+                        <span class="char-role">퀸즈마트 대표 · 해인의 남동생</span>
+                        <p>철없어 보이지만 가족과 아내 다혜를 향한 순수한 사랑만큼은 진심인 인물로, 위기 속에서 한층 성장해 나갑니다.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- [2] 명장면 & 명대사 -->
+        <div id="scenes">
+            <h2 class="section-title">인상 깊은 명장면 & 연출 포인트</h2>
+
+            <article class="scene-card">
+                <span class="scene-ep">EP.06 · 독일 상수시 궁전 계단 씬</span>
+                <h3>흔들린 마음 끝에서 마주한 진심의 재회</h3>
+                <p>
+                    이혼 합의서 사건 이후 독일에서 홀로 시간을 보내던 홍해인 앞에 백현우가 찾아오며 두 사람의 감정이 정면으로 부딪히는 장면입니다. 
+                    상처와 오해 속에서도 서로를 향한 애틋함이 묻어나며 관계 변화의 전환점을 만들어 냅니다.
+                </p>
+            </article>
+
+            <article class="scene-card">
+                <span class="scene-ep">EP.11 · 가족과 취재진 앞 고백 씬</span>
+                <h3>기억이 흐려지기 전 남긴 가장 솔직한 마음</h3>
+                <p>
+                    병세가 깊어지며 순간순간 혼란을 겪는 상황에서도, 홍해인이 백현우를 향한 자신의 사랑을 숨기지 않고 털어놓는 장면입니다. 
+                    그동안 단단한 껍질 뒤에 감춰 두었던 진심이 드러나며 시청자들에게 깊은 여운을 남깁니다.
+                </p>
+            </article>
+
+            <article class="scene-card">
+                <span class="scene-ep">EP.14 · 수술 앞둔 약속 씬</span>
+                <h3>모든 기억을 잃어도 다시 시작하겠다는 다짐</h3>
+                <p>
+                    수술 이후 기억을 잃을지도 모른다는 두려움에 놓인 홍해인 곁에서 백현우가 묵묵히 손을 잡아 주는 장면입니다. 
+                    곁을 지키겠다는 약속을 통해 두 사람의 사랑이 한층 깊어졌음을 보여줍니다.
+                </p>
+            </article>
+
+            <h2 class="section-title">기억에 남는 명대사 아카이브</h2>
+
+            <div class="quote-card">
+                <p class="quote-line">"집에 가자. 우리 같이 집에 가자, 해인아."</p>
+                <p class="quote-who">— 백현우 (6화, 독일에서 홍해인을 찾아내며)</p>
+            </div>
+
+            <div class="quote-card">
+                <p class="quote-line">"사랑해. 처음 봤을 때부터 지금까지, 내가 사랑한 건 너 하나뿐이었어."</p>
+                <p class="quote-who">— 홍해인 (11화, 진심을 고백하며)</p>
+            </div>
+
+            <div class="quote-card">
+                <p class="quote-line">"기억이 다 사라져도 괜찮아. 내가 처음부터 다시 네 옆에 있을 테니까."</p>
+                <p class="quote-who">— 백현우 (14화, 수술을 앞둔 홍해인을 안심시키며)</p>
+            </div>
+        </div>
+
+        <!-- [3] 대표 OST & 평론 -->
+        <div id="ost">
+            <h2 class="section-title">대표 OST & 에디터 평론</h2>
+
+            <section class="section-box">
+                <h2>대표 OST 큐레이션</h2>
+
+                <div class="ost-list">
+                    <div class="ost-item">
+                        <h3 class="ost-title">1. 미안해 미워해 사랑해 <span class="ost-artist">Crush (크러쉬)</span></h3>
+                        <p class="ost-desc">서로를 향한 복잡한 미안함과 애틋한 진심을 담은 메인 테마곡입니다.</p>
+                        <a href="https://www.youtube.com/results?search_query=눈물의+여왕+OST+크러쉬+미안해+미워해+사랑해" target="_blank" rel="noopener noreferrer" class="ost-raw-link">유튜브에서 듣기 →</a>
+                    </div>
+
+                    <div class="ost-item">
+                        <h3 class="ost-title">2. 자꾸만 웃게 돼 <span class="ost-artist">부석순 (SEVENTEEN)</span></h3>
+                        <p class="ost-desc">현우와 해인의 유쾌한 케미스트리를 밝게 살려주는 곡입니다.</p>
+                        <a href="https://www.youtube.com/results?search_query=눈물의+여왕+OST+부석순+자꾸만+웃게+돼" target="_blank" rel="noopener noreferrer" class="ost-raw-link">유튜브에서 듣기 →</a>
+                    </div>
+
+                    <div class="ost-item">
+                        <h3 class="ost-title">3. 멈춰줘 <span class="ost-artist">헤이즈 (Heize)</span></h3>
+                        <p class="ost-desc">시간이 멈추길 바라는 간절한 마음을 담아 엔딩 여운을 살린 곡입니다.</p>
+                        <a href="https://www.youtube.com/results?search_query=눈물의+여왕+OST+헤이즈+멈춰줘" target="_blank" rel="noopener noreferrer" class="ost-raw-link">유튜브에서 듣기 →</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-box">
+                <h2>에디터 총평: 위기 속에서 다시 피어나는 진심의 무게</h2>
+                <p>
+                    《눈물의 여왕》은 낯설고 거리감이 느껴지던 관계가 현실의 위기를 지나며 서로를 이해하고 지켜내는 과정을 유머와 진지함의 균형 속에 풀어낸 작품입니다. 
+                    각자의 상처와 방어기제를 내려놓고 다시 손을 잡는 순간들이 쌓이면서, 사랑이란 완벽한 조건이 아니라 곁에 남겠다는 선택임을 또렷하게 보여줍니다. 
+                    감정의 진폭을 섬세하게 받쳐 주는 OST와 인물 간의 관계 서사가 맞물리며 긴 여운을 남깁니다.
+                </p>
+                <div class="review-footer">
+                    박혜빈 · 평점 ★★★★★ (5.0 / 5.0)
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
