@@ -39,7 +39,7 @@
             color: #9ca3af;
         }
 
-        /* 풀스크린 이미지 슬라이드 배너 (총 20초 주기: 10초씩 교대) */
+        /* 풀스크린 이미지 슬라이드 배너 (총 30초 주기: 6작품 × 5초씩 교대) */
         .hero-slider {
             position: relative;
             width: 100%;
@@ -56,36 +56,21 @@
             padding: 55px 6%;
             opacity: 0;
             pointer-events: none;
-            animation: slideFade 20s infinite;
+            animation: slideFade 30s infinite;
         }
-        .hero-slide:nth-child(1) {
-            animation-delay: 0s;
-        }
-        .hero-slide:nth-child(2) {
-            animation-delay: 10s;
-        }
+        .hero-slide:nth-child(1) { animation-delay: 0s; }
+        .hero-slide:nth-child(2) { animation-delay: 5s; }
+        .hero-slide:nth-child(3) { animation-delay: 10s; }
+        .hero-slide:nth-child(4) { animation-delay: 15s; }
+        .hero-slide:nth-child(5) { animation-delay: 20s; }
+        .hero-slide:nth-child(6) { animation-delay: 25s; }
 
         @keyframes slideFade {
-            0% {
-                opacity: 0;
-                pointer-events: none;
-            }
-            5% {
-                opacity: 1;
-                pointer-events: auto;
-            }
-            45% {
-                opacity: 1;
-                pointer-events: auto;
-            }
-            50% {
-                opacity: 0;
-                pointer-events: none;
-            }
-            100% {
-                opacity: 0;
-                pointer-events: none;
-            }
+            0%     { opacity: 0; pointer-events: none; }
+            2%     { opacity: 1; pointer-events: auto; }
+            14.6%  { opacity: 1; pointer-events: auto; }
+            16.6%  { opacity: 0; pointer-events: none; }
+            100%   { opacity: 0; pointer-events: none; }
         }
 
         /* 배경 사진 및 은은한 확대(줌인) 효과 */
@@ -95,17 +80,13 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center top;
+            object-position: center 20%;
             z-index: 1;
             animation: slowZoom 20s infinite alternate ease-in-out;
         }
         @keyframes slowZoom {
-            from {
-                transform: scale(1);
-            }
-            to {
-                transform: scale(1.08);
-            }
+            from { transform: scale(1); }
+            to   { transform: scale(1.08); }
         }
 
         .hero-overlay {
@@ -149,6 +130,13 @@
             border-radius: 8px;
             text-decoration: none;
             font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover,
+        .card-link.highlight:hover {
+            background-color: #ffffff;
+            color: #141414;
+            transform: translateY(-2px);
         }
 
         /* 메인 아카이브 카드 영역 */
@@ -218,6 +206,7 @@
             font-weight: bold;
             font-size: 0.9rem;
             border: 1px solid #323949;
+            transition: all 0.2s ease;
         }
         .card-link.highlight {
             background-color: #e50914;
@@ -233,12 +222,6 @@
             color: #6b7280;
             font-size: 0.85rem;
         }
-        .btn-primary:hover,
-        .card-link.highlight:hover {
-            background-color: #ffffff;
-            color: #141414;
-            transform: translateY(-2px);
-        }
     </style>
 </head>
 <body>
@@ -248,9 +231,9 @@
         <span class="team-badge">김수예 · 박혜빈 · 신해일 큐레이션</span>
     </header>
 
-    <!-- 이미지 자동 교대 히어로 배너 -->
+    <!-- 이미지 자동 교대 히어로 배너 (6작품 순환) -->
     <section class="hero-slider">
-        <!-- 슬라이드 1: 태양의 후예 (0~10초) -->
+        <!-- 슬라이드 1: 태양의 후예 -->
         <div class="hero-slide">
             <img src="images/Sun-banner.png" alt="태양의 후예 대표 스틸컷" class="hero-img">
             <div class="hero-overlay"></div>
@@ -262,7 +245,7 @@
             </div>
         </div>
 
-        <!-- 슬라이드 2: 슬기로운 의사생활 (10~20초) -->
+        <!-- 슬라이드 2: 슬기로운 의사생활 -->
         <div class="hero-slide">
             <img src="images/Hospital-banner.png" alt="슬기로운 의사생활 대표 스틸컷" class="hero-img">
             <div class="hero-overlay"></div>
@@ -271,6 +254,54 @@
                 <h1>슬기로운 의사생활</h1>
                 <p>인생의 축소판 율제병원에서 하루하루를 살아가는 사람들과 20년 지기 의대 동기 5인방의 따뜻한 일상.</p>
                 <a href="pages/sinhaeil/Hospital-overview.html" class="btn-primary">▶ 슬기로운 의사생활 보러가기</a>
+            </div>
+        </div>
+
+        <!-- 슬라이드 3: 응답하라 1988 (images/ 폴더 실제 파일명으로 수정) -->
+        <div class="hero-slide">
+            <img src="images/reply1988-banner.JPG" alt="응답하라 1988 대표 스틸컷" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">tvN · 2015–2016 · 가족 코믹 멜로</span>
+                <h1>응답하라 1988</h1>
+                <p>1988년 서울 도봉구 쌍문동 한 골목 다섯 가족의 왁자지껄한 일상과 따뜻한 이웃의 정을 그린 레트로 명작.</p>
+                <a href="pages/kimsuye26/reply1988-overview.html" class="btn-primary">▶ 응답하라 1988 보러가기</a>
+            </div>
+        </div>
+
+        <!-- 슬라이드 4: 100일의 거짓말 (images/ 폴더 실제 파일명으로 수정) -->
+        <div class="hero-slide">
+            <img src="images/100DaysOfLie-banner.JPG" alt="100일의 거짓말 대표 스틸컷" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">시대극 · 첩보 로맨스</span>
+                <h1>100일의 거짓말</h1>
+                <p>경성 최고의 소매치기가 독립군과의 거래를 통해 조선총독부 통역관으로 잠입하며 벌어지는 이야기.</p>
+                <a href="pages/kimsuye26/100DaysOfLie-overview.html" class="btn-primary">▶ 100일의 거짓말 보러가기</a>
+            </div>
+        </div>
+
+        <!-- 슬라이드 5: 눈물의 여왕 (images/ 폴더 실제 파일명으로 수정) -->
+        <div class="hero-slide">
+            <img src="images/QueenOfTears-banner.png" alt="눈물의 여왕 대표 스틸컷" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">tvN · 2024 · 로맨틱 코미디</span>
+                <h1>눈물의 여왕</h1>
+                <p>퀸즈 그룹 재벌 3세와 용두리 이장 아들의 아찔한 위기와 기적처럼 다시 시작되는 사랑 이야기.</p>
+                <a href="pages/skhmissoo2/queen-of-tears.html" class="btn-primary">▶ 눈물의 여왕 보러가기</a>
+            </div>
+        </div>
+
+        <!-- 슬라이드 6: 멋진 신세계 (images/ 폴더 실제 파일명으로 수정) -->
+        <div class="hero-slide">
+            <img src="images/CoolNewWorld-banner.png" alt="멋진 신세계 대표 스틸컷" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">SBS · 2026 · 로맨틱 코미디</span>
+                <h1>멋진 신세계</h1>
+                <p>사약을 맞고 숨진 조선 후궁 강단심이 2026년 서울의 무명배우 신서리로 깨어나며 냉혹한 재벌 후계자 차세계와 얽히는 판타지 로맨스.</p>
+                <a href="pages/skhmissoo2/cool-new-world.html" class="btn-primary">▶ 멋진 신세계 보러가기</a>
             </div>
         </div>
     </section>
@@ -341,7 +372,7 @@
                 <div>
                     <span class="editor-chip">Editor. 박혜빈</span>
                     <h3>멋진 신세계</h3>
-                    <p class="work-meta">SBS  · 2026 · 로맨틱 코미디 </p>
+                    <p class="work-meta">SBS · 2026 · 로맨틱 코미디</p>
                     <p class="work-desc">사약을 맞고 숨진 조선 후궁 강단심이 2026년 서울의 무명배우 신서리로 깨어나며 냉혹한 재벌 후계자 차세계와 얽히는 판타지 로맨스.</p>
                 </div>
                 <a href="pages/skhmissoo2/cool-new-world.html" class="card-link highlight">멋진 신세계 보러가기 →</a>
