@@ -1,165 +1,167 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>100일의 거짓말 - 대표 OST & 평론 | 인생 드라마 아카이브</title>
-  <link rel="stylesheet" href="../../css/style.css">
-  <style>
-    .page-wrapper {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
-      text-align: left;
-      line-height: 1.75;
-    }
-    .top-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 18px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid #2d2d2d;
-    }
-    .sub-menu {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-    }
-    .sub-menu a {
-      padding: 8px 16px;
-      border-radius: 20px;
-      background-color: #1c1c1c;
-      color: #cccccc;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-    .sub-menu a.active {
-      background-color: #e5a93c;
-      color: #121212;
-      font-weight: bold;
-    }
-    .section-box {
-      background-color: #181818;
-      border: 1px solid #2d2d2d;
-      border-radius: 12px;
-      padding: 28px;
-      margin-bottom: 24px;
-    }
-    .section-box h2 {
-      color: #e5a93c;
-      font-size: 1.35rem;
-      margin-top: 0;
-      margin-bottom: 18px;
-      border-left: 4px solid #e5a93c;
-      padding-left: 12px;
-    }
-    .video-container {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      border: 1px solid #2d2d2d;
-      margin-bottom: 20px;
-      background-color: #121212;
-    }
-    .video-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .ost-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .ost-item {
-      background-color: #202020;
-      padding: 16px 20px;
-      border-radius: 8px;
-      border: 1px solid #2d2d2d;
-    }
-    .ost-title {
-      color: #ffffff;
-      font-weight: bold;
-      font-size: 1.05rem;
-      margin: 0 0 6px 0;
-    }
-    .ost-artist {
-      color: #e5a93c;
-      font-size: 0.85rem;
-      margin-left: 8px;
-      font-weight: normal;
-    }
-    .ost-desc {
-      color: #dddddd;
-      font-size: 0.92rem;
-      margin: 0;
-    }
-    .review-footer {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #2d2d2d;
-      color: #b3b3b3;
-      font-size: 0.9rem;
-      text-align: right;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100일의 거짓말 - 대표 OST &amp; 평론 | 인생 드라마 아카이브</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            text-align: left;
+            line-height: 1.75;
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #2c313c;
+        }
+        .sub-menu {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        .sub-menu a {
+            padding: 8px 18px;
+            border-radius: 20px;
+            background-color: #1e222b;
+            color: #b0b6c3;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .sub-menu a.active {
+            background-color: #e50914;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .section-box {
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+        .section-box h2 {
+            color: #e50914;
+            font-size: 1.35rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            border-left: 4px solid #e50914;
+            padding-left: 12px;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid #2f3542;
+            margin-bottom: 20px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .ost-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ost-item {
+            background-color: #20242e;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid #2f3542;
+        }
+        .ost-title {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin: 0 0 6px 0;
+        }
+        .ost-artist {
+            color: #e50914;
+            font-size: 0.85rem;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+        .ost-desc {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            margin: 0;
+        }
+        .review-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #2c313c;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+    </style>
 </head>
 <body>
-  <div class="page-wrapper">
-    <nav class="top-nav">
-      <a href="../../index.html" style="color: #e5a93c; text-decoration: none; font-weight: bold;">← 메인 아카이브로 돌아가기</a>
-      <span style="color: #b3b3b3; font-size: 0.9rem;">Editor. 김수예</span>
-    </nav>
+    <div class="page-wrapper">
+        <nav class="top-nav">
+            <a href="../../index.html" style="color: #e50914; text-decoration: none; font-weight: bold;">← 메인 아카이브로 돌아가기</a>
+            <span style="color: #9ca3af; font-size: 0.9rem;">Editor. 김수예</span>
+        </nav>
 
-    <div class="sub-menu">
-      <a href="100DaysOfLie-overview.html">1. 작품 개요 & 인물</a>
-      <a href="100DaysOfLie-scenes.html">2. 명장면 & 명대사</a>
-      <a href="100DaysOfLie-ost.html" class="active">3. 대표 OST & 평론</a>
+        <div class="sub-menu">
+            <a href="100DaysOfLie-overview.html">1. 작품 개요 &amp; 인물</a>
+            <a href="100DaysOfLie-scenes.html">2. 명장면 &amp; 명대사</a>
+            <a href="100DaysOfLie-ost.html" class="active">3. 대표 OST &amp; 평론</a>
+        </div>
+
+        <section class="section-box">
+            <h2>대표 OST 큐레이션</h2>
+            <div class="video-container">
+                <iframe
+                    src="https://youtu.be/Sjkm3Z5Zrh0?si=YTic3hPNk7MMKNKO"
+                    title="100일의 거짓말 OST"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="ost-list">
+                <div class="ost-item">
+                    <h3 class="ost-title">1. together <span class="ost-artist">김태래(ZEROBASEONE)</span></h3>
+                    <p class="ost-desc">경성 최고의 소매치기와 조선총독부 통역관의 아슬아슬한 100일간의 위장 거래, 그 속에 피어나는 애틋함과 긴장감을 동시에 담아낸 대표 테마곡입니다.</p>
+                </div>
+                <div class="ost-item">
+                    <h3 class="ost-title">2. 널 <span class="ost-artist">이소라</span></h3>
+                    <p class="ost-desc">거짓으로 시작된 관계가 진심으로 기울어지는 순간의 감정선을 섬세한 선율로 풀어내며 인물들의 내면에 깊은 여운을 더합니다.</p>
+                </div>
+                <div class="ost-item">
+                    <h3 class="ost-title">3. Same Old Heart <span class="ost-artist">Luca minor</span></h3>
+                    <p class="ost-desc">격변의 시대 배경과 첩보 로맨스 특유의 서스펜스를 잔잔한 사운드로 살려 극의 몰입도를 끌어올립다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-box">
+            <h2>에디터 총평: 거짓의 끝에서 마주한 가장 뜨거운 진심</h2>
+            <p>
+                《100일의 거짓말》은 정체를 숨긴 채 구국단의 밀정으로 조선 총독부에 들어가 모두를 속여야 하는 가경이(서희)의 위태로운 공조를 중심으로, 첩보물의 팽팽한 긴장감과 애절한 로맨스를 조화롭게 엮어낸 작품입니다.
+                100일이라는 한정된 시간 속에서 쌓이는 비밀과 의심, 그리고 그 틈을 비집고 자라나는 진심이 매 회차 강한 몰입을 만들어냅니다.
+                특히 시대적 공기를 담아낸 서정적인 OST와 긴박한 스코어가 장면마다 정교하게 맞물리며, 인물의 선택과 감정을 한층 더 선명하게 각인시킵니다.
+            </p>
+            <div class="review-footer">
+                작성자: 팀장 에디터 김수예 · 평점 ★★★★★ (5.0 / 5.0)
+            </div>
+        </section>
     </div>
-
-    <!-- 섹션 1: 대표 OST 영상 & 큐레이션 -->
-    <section class="section-box">
-      <h2>대표 OST 큐레이션</h2>
-      <div class="video-container">
-        
-        <iframe src="https://youtu.be/Sjkm3Z5Zrh0?si=YTic3hPNk7MMKNKO" title="100일의 거짓말 OST" allowfullscreen></iframe>
-      </div>
-
-      <div class="ost-list">
-        <div class="ost-item">
-          <h3 class="ost-title">1.together<span class="ost-artist">김태래(ZEROBASEONE)</span></h3>
-          <p class="ost-desc">경성 최고의 소매치기와 조선총독부 통역관의 아슬아슬한 100일간의 위장 거래, 그 속에 피어나는 애틋함과 긴장감을 동시에 담아낸 대표 테마곡입니다.</p>
-        </div>
-        <div class="ost-item">
-          <h3 class="ost-title">2.널<span class="ost-artist">이소라</span></h3>
-          <p class="ost-desc">거짓으로 시작된 관계가 진심으로 기울어지는 순간의 감정선을 섬세한 선율로 풀어내며 인물들의 내면에 깊은 여운을 더합니다.</p>
-        </div>
-        <div class="ost-item">
-          <h3 class="ost-title">3.Same Old Heart<span class="ost-artist">Luca minor</span></h3>
-          <p class="ost-desc">격변의 시대 배경과 첩보 로맨스 특유의 서스펜스를 잔잔한 사운드로 살려 극의 몰입도를 끌어올립다.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 섹션 2: 에디터 심층 평론 -->
-    <section class="section-box">
-      <h2>에디터 총평: 거짓의 끝에서 마주한 가장 뜨거운 진심</h2>
-      <p>
-        《100일의 거짓말》은 정체를 숨긴 채 구국단의 밀정으로 조선 총독부에 들어가 모두를 속여야 하는 가경이(서희)의 위태로운 공조를 중심으로, 첩보물의 팽팽한 긴장감과 애절한 로맨스를 조화롭게 엮어낸 작품입니다.
-        100일이라는 한정된 시간 속에서 쌓이는 비밀과 의심, 그리고 그 틈을 비집고 자라나는 진심이 매 회차 강한 몰입을 만들어냅니다.
-        특히 시대적 공기를 담아낸 서정적인 OST와 긴박한 스코어가 장면마다 정교하게 맞물리며, 인물의 선택과 감정을 한층 더 선명하게 각인시킵니다.
-      </p>
-      <div class="review-footer">
-        작성자: 팀장 에디터 김수예 · 평점 ★★★★★ (5.0 / 5.0)
-      </div>
-    </section>
-  </div>
 </body>
 </html>
