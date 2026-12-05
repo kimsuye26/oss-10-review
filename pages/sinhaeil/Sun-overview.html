@@ -46,7 +46,7 @@
             border: 1px solid #2c313c;
             border-radius: 12px;
             padding: 32px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
         .badge {
             display: inline-block;
@@ -67,6 +67,21 @@
             color: #9ca3af;
             font-size: 0.95rem;
             margin: 0;
+        }
+        /* 대표 배너 스틸컷 박스 */
+        .banner-figure {
+            margin: 0 0 28px 0;
+            background-color: #181b22;
+            border: 1px solid #2c313c;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .banner-figure img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
         }
         .section-box {
             background-color: #181b22;
@@ -134,6 +149,11 @@
             <h1 class="drama-title">태양의 후예 (Descendants of the Sun)</h1>
             <p class="drama-meta">극본: 김은숙, 김원석 | 연출: 이응복, 백상훈 | 출연: 송중기, 송혜교, 진구, 김지원</p>
         </header>
+
+        <!-- 대표 배너 스틸컷 -->
+        <div class="banner-figure">
+            <img src="../../images/Sun-banner.png" alt="태양의 후예 대표 스틸컷">
+        </div>
 
         <!-- 섹션 1: 줄거리 -->
         <section class="section-box">
