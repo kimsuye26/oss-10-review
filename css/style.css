@@ -21,6 +21,7 @@ a {
 a:hover {
     color: #e50914;              /* 마우스 올렸을 때 넷플릭스 레드 반응 */
 }
+
 /* 기존 넷플릭스 테마 위에 얹는 공통 레이아웃 & UI 스타일 */
 * {
   box-sizing: border-box;
@@ -106,4 +107,25 @@ a:hover {
   border-top: 1px solid #333333;
   color: #a3a3a3;
   font-size: 0.9rem;
+}
+
+/* 상세페이지 상단 서브 메뉴 & 홈 버튼 호버 효과 통일 */
+.sub-menu a,
+.sub-menu button {
+    transition: all 0.2s ease;
+}
+
+.sub-menu a:hover,
+.sub-menu button:hover {
+    background-color: #e50914 !important;
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+.top-nav a {
+    transition: opacity 0.2s ease;
+}
+
+.top-nav a:hover {
+    opacity: 0.8;
 }
