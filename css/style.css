@@ -21,7 +21,8 @@ a {
 a:hover {
     color: #e50914;              /* 마우스 올렸을 때 넷플릭스 레드 반응 */
 }
-/* 기존 넷플릭스 테마 위에 얹는 공통 레이아웃 & UI 스타일 */
+
+/* 공통 레이아웃 */
 * {
   box-sizing: border-box;
 }
@@ -106,4 +107,104 @@ a:hover {
   border-top: 1px solid #333333;
   color: #a3a3a3;
   font-size: 0.9rem;
+}
+
+/* =========================================================
+   상세페이지 공통 비주얼 업그레이드 (기존 HTML 구조 100% 유지)
+   ========================================================= */
+
+/* 1. 상단 뒤로가기 & 서브 탭 메뉴 */
+.top-nav a {
+    display: inline-block;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.top-nav a:hover {
+    transform: translateX(-4px);
+    opacity: 0.85;
+}
+
+.sub-menu a,
+.sub-menu button {
+    transition: all 0.2s ease;
+}
+
+.sub-menu a:hover,
+.sub-menu button:hover {
+    background-color: #e50914 !important;
+    color: #ffffff !important;
+    font-weight: bold;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.35);
+}
+
+/* 2. 탭 전환 시 부드러운 페이드인 */
+.tab-content.active {
+    animation: tabFadeIn 0.3s ease;
+}
+
+@keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. 작품 헤더 & 배너 이미지 깊이감 */
+.drama-header {
+    background: linear-gradient(135deg, #1b1f28 0%, #14171f 100%) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.banner-figure {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.banner-figure img {
+    transition: transform 0.45s ease;
+}
+
+.banner-figure:hover img {
+    transform: scale(1.03);
+}
+
+/* 4. 섹션 박스 및 내부 카드 호버 효과 */
+.section-box {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.char-card,
+.scene-card,
+.ost-item,
+.quote-card {
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.char-card:hover,
+.scene-card:hover,
+.ost-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(229, 9, 20, 0.65) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.quote-card:hover {
+    transform: translateX(4px);
+    background-color: #1d212a !important;
+}
+
+/* 5. OST 유튜브 링크를 깔끔한 미니 버튼 형태로 정돈 */
+.ost-raw-link {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background-color: rgba(229, 9, 20, 0.14);
+    color: #ff6b6b !important;
+    text-decoration: none !important;
+    font-size: 0.84rem !important;
+    transition: all 0.2s ease;
+}
+
+.ost-raw-link:hover {
+    background-color: #e50914;
+    color: #ffffff !important;
 }
